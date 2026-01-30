@@ -1,12 +1,16 @@
+//shorten the console.log()
 const c = console.log.bind(document);
 
+// check js set up is working
 c("Hello, World!");
 
-// track the players score
+// The Game
+
+//1. track the players score
 let humanScore = 0;
 let computerScore = 0;
 
-// get the computer choice
+//2. get the computer choice
 function getComputerChoice() {
   // get a random number between 1 and 3
   let num = Math.floor(Math.random() * 3 + 1);
@@ -15,47 +19,41 @@ function getComputerChoice() {
   return num === 1 ? "paper" : num === 2 ? "rock" : "scissors";
 }
 
-// c(getComputerChoice());
-
-// get the human choice
+//3. get the human choice
 function getHumanChoice() {
   return prompt("Enter rock, paper or scissors", "paper").toLowerCase();
 }
 
-// single round play
-
+//4. single round play
 function playRound(humanChoice, computerChoice) {
-  // paper vs rock, human wins
+  // When the human player wins
   if (
     (humanChoice === "paper" && computerChoice === "rock") ||
     (humanChoice === "rock" && computerChoice === "scissors") ||
     (humanChoice === "scissors" && computerChoice === "paper")
   ) {
     c(
-      `You: ${humanChoice}\nComp: ${computerChoice}\nYou win! Paper beats Rock!`
+      `You: ${humanChoice}\nComp: ${computerChoice}\nYou win! ${humanChoice} beats ${computerChoice}!`,
     );
     humanScore++;
   }
-
-  // paper vs scissors, comp wins
+  // When the computer wins
   else if (
     (humanChoice === "paper" && computerChoice === "scissors") ||
     (humanChoice === "rock" && computerChoice === "paper") ||
     (humanChoice === "scissors" && computerChoice === "rock")
   ) {
     c(
-      `You: ${humanChoice}\nComp: ${computerChoice}\nComp wins! Scissors beats Paper!`
+      `You: ${humanChoice}\nComp: ${computerChoice}\nComp wins! ${computerChoice} beats ${humanChoice}!`,
     );
     computerScore++;
   }
 
-  // all other case: human === comp, draw
+  // all other cases: human === comp, draw
   else {
     c(`You: ${humanChoice}\nComp: ${computerChoice}\nDraw!`);
   }
 }
-
-// playRound(humanChoice, computerChoice);
 
 // play 5 rounds
 function playGame() {
@@ -82,12 +80,17 @@ function playGame() {
   computerChoice = getComputerChoice();
   playRound(humanChoice, computerChoice);
 
-  winner =
-    humanScore > computerScore
-      ? "You win the game!"
-      : "Computer wins the game!";
+  if (computerScore > humanScore) {
+    winner = "Computer wins the game!";
+  } else if (computerScore < humanScore) {
+    winner = "You win the game!";
+  } else {
+    winner = "It is a Draw!";
+  }
 
-  c(`Human score: ${humanScore} | Computer score: ${computerScore}\n${winner}`);
+  c(
+    `Human score: ${humanScore}  ||  Computer score: ${computerScore}\n${winner}`,
+  );
 }
 
 playGame();
