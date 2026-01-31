@@ -5,9 +5,76 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rock, Paper and Scissors</title>
+    <style>
+        .container {
+            margin: 0 auto;
+            width: 50%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        h1 {
+            text-align: center;
+            color: #04003f;
+        }
+
+        .selections {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .selections button,
+        .restart {
+            font-size: 1.5rem;
+            padding: 0.5rem 1rem;
+            color: white;
+            background-color: dodgerblue;
+            border: none;
+            border-radius: 5px;
+            margin: 0 .5rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .selections button:hover {
+            background-color: orangered;
+        }
+
+        .results {
+            text-align: center;
+            margin: 1rem 0;
+            font-size: 1.3rem;
+        }
+
+        .restart {
+            background-color: green;
+            display: none;
+            text-align: center;
+        }
+    </style>
 </head>
 
 <body>
+    <div class="container">
+        <div>
+            <h1>Select Rock, Paper or Scissors</h1>
+
+            <div class="selections">
+                <button>Rock</button>
+                <button>Paper</button>
+                <button>Scissors</button>
+            </div>
+
+            <div class="results">
+                <p class="selections-display"></p>
+                <p class="scores-display"></p>
+                <p class="winner"></p>
+                <button class="restart">Restart</button>
+            </div>
+        </div>
+    </div>
     <script src="main.js"></script>
 </body>
 

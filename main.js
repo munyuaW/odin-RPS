@@ -5,23 +5,55 @@ const c = console.log.bind(document);
 c("Hello, World!");
 
 // The Game
+// Get the buttons
+const buttons = document.querySelectorAll(".selections button");
+
+const selectionsDispaly = document.querySelector(".selections-display");
+const scoresDispaly = document.querySelector(".scores-display");
+const winnerDisply = document.querySelector(".winner");
+
+const restart = document.querySelector(".restart");
 
 //1. track the players score
 let humanScore = 0;
 let computerScore = 0;
 
+buttons.forEach((button) =>
+  button.addEventListener("click", (e) => {
+    let humanChoice = e.target.textContent.toLowerCase();
+    let computerChoice = getComputerChoice();
+    playRound(humanChoice, computerChoice);
+
+    selectionsDispaly.textContent = "";
+    selectionsDispaly.textContent = `You: ${humanChoice} || Comp: ${computerChoice}`;
+
+    scoresDispaly.textContent = "";
+    scoresDispaly.textContent = `Your score: ${humanScore} || Comp score: ${computerScore}`;
+
+    if (humanScore === 5) {
+      winnerDisply.textContent = "You win the game!";
+      buttons.forEach((button) => (button.disabled = true));
+      restart.style.display = "inline-block";
+    }
+
+    if (computerScore === 5) {
+      winnerDisply.textContent = "Comp wins the game!";
+      buttons.forEach((button) => (button.disabled = true));
+      restart.style.display = "inline-block";
+    }
+  }),
+);
+
+restart.addEventListener("click", () => window.location.reload());
+
 //2. get the computer choice
+
 function getComputerChoice() {
   // get a random number between 1 and 3
   let num = Math.floor(Math.random() * 3 + 1);
 
   // return a random computer choice based on random number
   return num === 1 ? "paper" : num === 2 ? "rock" : "scissors";
-}
-
-//3. get the human choice
-function getHumanChoice() {
-  return prompt("Enter rock, paper or scissors", "paper").toLowerCase();
 }
 
 //4. single round play
@@ -33,7 +65,7 @@ function playRound(humanChoice, computerChoice) {
     (humanChoice === "scissors" && computerChoice === "paper")
   ) {
     c(
-      `You: ${humanChoice}\nComp: ${computerChoice}\nYou win! ${humanChoice} beats ${computerChoice}!`,
+      `You: ${humanChoice}\nComp: ${computerChoice}\nYou win round! ${humanChoice} beats ${computerChoice}!`,
     );
     humanScore++;
   }
@@ -44,7 +76,7 @@ function playRound(humanChoice, computerChoice) {
     (humanChoice === "scissors" && computerChoice === "rock")
   ) {
     c(
-      `You: ${humanChoice}\nComp: ${computerChoice}\nComp wins! ${computerChoice} beats ${humanChoice}!`,
+      `You: ${humanChoice}\nComp: ${computerChoice}\nComp wins round! ${computerChoice} beats ${humanChoice}!`,
     );
     computerScore++;
   }
@@ -54,43 +86,3 @@ function playRound(humanChoice, computerChoice) {
     c(`You: ${humanChoice}\nComp: ${computerChoice}\nDraw!`);
   }
 }
-
-// play 5 rounds
-function playGame() {
-  //  call playRound 5 times
-  let winner;
-
-  let humanChoice = getHumanChoice();
-  let computerChoice = getComputerChoice();
-  playRound(humanChoice, computerChoice);
-
-  humanChoice = getHumanChoice();
-  computerChoice = getComputerChoice();
-  playRound(humanChoice, computerChoice);
-  humanChoice = getHumanChoice();
-
-  computerChoice = getComputerChoice();
-  playRound(humanChoice, computerChoice);
-  humanChoice = getHumanChoice();
-
-  computerChoice = getComputerChoice();
-  playRound(humanChoice, computerChoice);
-  humanChoice = getHumanChoice();
-
-  computerChoice = getComputerChoice();
-  playRound(humanChoice, computerChoice);
-
-  if (computerScore > humanScore) {
-    winner = "Computer wins the game!";
-  } else if (computerScore < humanScore) {
-    winner = "You win the game!";
-  } else {
-    winner = "It is a Draw!";
-  }
-
-  c(
-    `Human score: ${humanScore}  ||  Computer score: ${computerScore}\n${winner}`,
-  );
-}
-
-playGame();
